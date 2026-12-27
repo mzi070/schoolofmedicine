@@ -44,6 +44,7 @@ export default function SearchOverlay() {
     function onKey(e: KeyboardEvent) {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
+        setQuery("");
         setOpen((v) => !v);
       }
       if (e.key === "Escape") setOpen(false);
@@ -54,14 +55,16 @@ export default function SearchOverlay() {
 
   useEffect(() => {
     if (open) inputRef.current?.focus();
-    else setQuery("");
   }, [open]);
 
   return (
     <>
       <button
         type="button"
-        onClick={() => setOpen(true)}
+        onClick={() => {
+          setQuery("");
+          setOpen(true);
+        }}
         aria-label="Search the blog"
         className="grid h-[38px] w-[38px] place-items-center rounded-full border border-n400 text-n800 transition-colors hover:border-med hover:bg-med-200"
       >

@@ -1,42 +1,40 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useSyncExternalStore } from "react";
 
-function apply(theme: "light" | "dark") {
+type Theme = "light" | "dark";
+
+function apply(theme: Theme) {
   document.documentElement.classList.toggle("dark", theme === "dark");
 }
 
-export default function ThemeToggle() {
-  const [theme, setTheme] = useState<"light" | "dark" | null>(null);
-
-  useEffect(() => {
-    const stored = window.localStorage.getItem("dfd-theme");
-    const initial =
-      stored === "light" || stored === "dark"
-        ? stored
-        : window.matchMedia("(prefers-color-scheme: dark)").matches
-          ? "dark"
-          : "light";
-    setTheme(initial);
-    apply(initial);
-  }, []);
+/** The class on <html> is the source of truth; the script in layout.tsx sets it before first paint. */
+function subscribe(onChange: () => void) {
+  const observer = new MutationObserver(onChange);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
   // Follow the system setting until the reader picks a side.
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = (e: MediaQueryListEvent) => {
-      if (window.localStorage.getItem("dfd-theme")) return;
-      const next = e.matches ? "dark" : "light";
-      setTheme(next);
-      apply(next);
-    };
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
+  const mq = window.matchMedia("(prefers-color-scheme: dark)");
+  const onSystemChange = (e: MediaQueryListEvent) => {
+    if (window.localStorage.getItem("dfd-theme")) return;
+    apply(e.matches ? "dark" : "light");
+  };
+  mq.addEventListener("change", onSystemChange);
+
+  return () => {
+    observer.disconnect();
+    mq.removeEventListener("change", onSystemChange);
+  };
+}
+
+const getTheme = (): Theme => (document.documentElement.classList.contains("dark") ? "dark" : "light");
+const getServerTheme = () => null;
+
+export default function ThemeToggle() {
+  const theme = useSyncExternalStore<Theme | null>(subscribe, getTheme, getServerTheme);
 
   function toggle() {
     const next = theme === "dark" ? "light" : "dark";
-    setTheme(next);
     apply(next);
     window.localStorage.setItem("dfd-theme", next);
   }
