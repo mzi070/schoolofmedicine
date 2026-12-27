@@ -3,7 +3,7 @@ export const site = {
   school: "MNU School of Medicine",
   description:
     "A student-run guide to the Doctor of Medicine at The Maldives National University — what each year expects, who teaches it, and how to get into both student portals.",
-  url: "https://dearfuturedoctors.vercel.app",
+  url: "https://schoolofmedicine.vercel.app",
   links: {
     mnu: "https://mnu.edu.mv/",
     schoolOfMedicine: "https://mnu.edu.mv/sm/",
