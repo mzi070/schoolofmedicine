@@ -27,6 +27,7 @@ npm run dev
 ```
 
 Open http://localhost:3000.
+Deployed https://schoolofmedicine.vercel.app/
 
 ```bash
 npm run build    # production build
