@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import ImageSlot from "@/components/ImageSlot";
-import { Lede, PageTitle, Tag } from "@/components/ui";
-import { lecturers } from "@/data/lecturers";
+import { departments, leadership, lecturers } from "@/data/lecturers";
+import FacultyDirectory from "./FacultyDirectory";
+import LecturerCard from "./LecturerCard";
 
 export const metadata: Metadata = {
   title: "Who teaches you",
@@ -9,56 +9,54 @@ export const metadata: Metadata = {
     "Lecturers at the MNU School of Medicine — names, departments and how to reach them.",
 };
 
+const heading = "mb-6 font-heading text-[clamp(1.5rem,3.4vw,1.9rem)] text-n900";
+
 export default function LecturersPage() {
+  const stats = [
+    { value: lecturers.length, label: "Faculty listed" },
+    { value: departments.length, label: "Departments" },
+  ];
+
   return (
     <main className="mx-auto max-w-[1120px] px-6 py-12">
-      <Tag tone="med">Faculty</Tag>
-      <PageTitle>Who teaches you</PageTitle>
-      <Lede>
-        Names, departments and university email addresses. Email them — they answer, and asking early is
-        normal.
-      </Lede>
+      <header className="rounded-3xl bg-brand px-6 py-10 text-n100 sm:px-10 sm:py-14">
+        <p className="text-xs font-bold uppercase tracking-[0.1em]">Faculty directory</p>
+        <h1 className="mt-3 font-heading text-[clamp(1.95rem,5.6vw,2.875rem)] leading-[1.08] text-pretty">
+          Who teaches you
+        </h1>
+        <p className="mt-4 max-w-[38em] text-[16px] leading-relaxed sm:text-[17px]">
+          The doctors behind the MD programme. Find them by name or department, then email them — they
+          answer, and asking early is normal.
+        </p>
+        <dl className="mt-8 flex flex-wrap gap-x-12 gap-y-4 border-t border-n100/30 pt-6">
+          {stats.map((s) => (
+            <div key={s.label} className="flex flex-col-reverse">
+              <dt className="text-sm">{s.label}</dt>
+              <dd className="font-heading text-3xl">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </header>
 
-      <div className="mt-12 grid grid-cols-1 gap-4 min-[420px]:grid-cols-2 md:grid-cols-3 lg:grid-cols-4">
-        {lecturers.map((l) => (
-          <div key={l.slug} className="rounded-2xl bg-surface p-6 text-center">
-            <ImageSlot
-              src={l.photo}
-              alt={l.name}
-              placeholder="No photo yet"
-              rounded="circle"
-              className="mx-auto mb-4 h-[108px] w-[108px]"
-              sizes="108px"
-            />
-            <div className="text-[17px] font-bold text-n900">{l.name}</div>
-            {l.title && <div className="mt-0.5 text-sm text-n600">{l.title}</div>}
-            {l.department && (
-              <div className="mt-3">
-                <Tag tone="outline">{l.department}</Tag>
-              </div>
-            )}
-            {l.teaches && <div className="mt-3 text-[13px] text-n700">Teaches {l.teaches}</div>}
-            <a href={`mailto:${l.email}`} className="mt-3 inline-block text-[13px] font-semibold break-all text-n900 hover:text-med">
-              {l.email}
-            </a>
-            {l.officePhone && (
-              <div className="mt-1 text-[13px] text-n700">
-                Office:{" "}
-                <a href={`tel:+960${l.officePhone.replace(/\s/g, "")}`} className="font-semibold text-n900 hover:text-med">
-                  {l.officePhone}
-                </a>
-              </div>
-            )}
-            {l.profileUrl && (
-              <div className="mt-2 text-[13px]">
-                <a href={l.profileUrl} target="_blank" rel="noopener" className="font-semibold text-n900 hover:text-med">
-                  University profile ↗
-                </a>
-              </div>
-            )}
-          </div>
-        ))}
-      </div>
+      <section aria-labelledby="leadership" className="mt-14">
+        <h2 id="leadership" className={heading}>
+          Academic leadership
+        </h2>
+        <ul className="grid gap-4 lg:grid-cols-2">
+          {leadership.map((l) => (
+            <li key={l.slug}>
+              <LecturerCard lecturer={l} featured />
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="directory" className="mt-14">
+        <h2 id="directory" className={heading}>
+          All faculty
+        </h2>
+        <FacultyDirectory />
+      </section>
     </main>
   );
 }

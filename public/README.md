@@ -9,7 +9,7 @@ the path below. Drop files in, keep the filenames, and they appear — no code c
 | `posts/your-first-eight-weeks.jpg` | Home card + post lead | 1600 × 900 | needed |
 | `posts/locked-out-of-the-student-portal.jpg` | Home card + post lead | 1600 × 900 | needed |
 | `posts/lecture-hall-to-ward.jpg` | Home card + post lead | 1600 × 900 | needed |
-| `lecturers/<slug>.jpg` | Lecturer directory (circular crop) | 400 × 400 | needed |
+| `lecturers/<slug>.jpg` | Lecturer directory and profiles (square crop) | 400 × 400 | ✅ in place |
 | `portals/mnu-1.png` … `mnu-6.png` | MNU login guide steps | 1600 × 900 | needed |
 | `portals/mohe-1.png` … `mohe-6.png` | MoHE login guide steps | 1600 × 900 | needed |
 

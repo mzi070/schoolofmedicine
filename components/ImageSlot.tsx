@@ -54,7 +54,7 @@ export default function ImageSlot({
         alt={alt}
         fill
         sizes={sizes}
-        priority={priority}
+        preload={priority}
         className={fit === "contain" ? "object-contain p-[8%]" : "object-cover"}
       />
     </div>

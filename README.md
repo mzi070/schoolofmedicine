@@ -9,7 +9,8 @@ Next.js App Router, TypeScript, Tailwind CSS v4.
 | --- | --- |
 | `/` | Home — hero, start-here cards, latest posts, five-year overview |
 | `/years/1` … `/years/5` | One page per year: modules with codes and credit points, fees, assessment, tips |
-| `/lecturers` | Faculty directory, flat grid |
+| `/lecturers` | Faculty directory: leadership, search, department and designation filters |
+| `/lecturers/[slug]` | One profile page per lecturer |
 | `/portals` | The two portals side by side |
 | `/portals/mnu` | Six-step MNU student portal login guide |
 | `/portals/mohe` | Six-step Kuri (MoHE) portal login guide |
@@ -61,7 +62,7 @@ canonical URLs, Open Graph tags and the sitemap.
 Portal guide steps live in the page files: `app/portals/mnu/page.tsx` and `app/portals/mohe/page.tsx`.
 
 Anything written in `[square brackets]` is a placeholder waiting on real information — assessment
-weightings, lecturer names, helpdesk contacts, post copy. Search the repo for `[` to find them all.
+weightings, helpdesk contacts, post copy. Search the repo for `[` to find them all.
 
 ### Programme facts, and where they came from
 

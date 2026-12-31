@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { lecturers } from "@/data/lecturers";
 import { posts } from "@/data/posts";
 import { site } from "@/data/site";
 import { years } from "@/data/years";
@@ -13,6 +14,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       lastModified: now,
       changeFrequency: "monthly" as const,
       priority: path === "" ? 1 : 0.7,
+    })),
+    ...lecturers.map((l) => ({
+      url: `${site.url}/lecturers/${l.slug}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: 0.5,
     })),
     ...years.map((y) => ({
       url: `${site.url}/years/${y.year}`,
