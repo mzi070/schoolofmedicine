@@ -38,7 +38,7 @@ export default function LecturersPage() {
               </div>
             )}
             {l.teaches && <div className="mt-3 text-[13px] text-n700">Teaches {l.teaches}</div>}
-            <a href={`mailto:${l.email}`} className="mt-3 inline-block text-[13px] font-semibold break-all">
+            <a href={`mailto:${l.email}`} className="mt-3 inline-block text-[13px] font-semibold break-all text-n900 hover:text-med">
               {l.email}
             </a>
           </div>
