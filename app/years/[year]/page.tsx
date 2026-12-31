@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DataTable, GlanceList, Lede, SectionHeading, Tag } from "@/components/ui";
 import { moduleGroupsForYear } from "@/data/modules";
+import { studyGuideGroupsForYear } from "@/data/studyGuides";
 import { yearMeta, years } from "@/data/years";
 
 export function generateStaticParams() {
@@ -28,6 +29,7 @@ export default async function YearPage({ params }: Params) {
   if (!meta) notFound();
 
   const groups = moduleGroupsForYear(n);
+  const guideGroups = studyGuideGroupsForYear(n);
 
   return (
     <main className="mx-auto max-w-[1120px] px-6 py-12">
@@ -75,6 +77,44 @@ export default async function YearPage({ params }: Params) {
               </div>
             </section>
           ))}
+
+          <section className="mb-12">
+            <SectionHeading>Study guides</SectionHeading>
+            {guideGroups.length === 0 ? (
+              <p className="text-[15px] leading-relaxed text-n600">No study guides for Year {n} yet.</p>
+            ) : (
+              <>
+                {guideGroups.map((g) => (
+                  <div key={g.title} className="mb-5">
+                    {guideGroups.length > 1 && (
+                      <h4 className="mb-1 text-xs font-bold uppercase tracking-[0.06em] text-n600">
+                        {g.title.replace(" modules", "")}
+                      </h4>
+                    )}
+                    <ul>
+                      {g.items.map((s) => (
+                        <li key={s.driveId} className="border-b border-divider">
+                          <a
+                            href={s.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="block py-3 text-[15px] font-bold"
+                          >
+                            {s.name}
+                            {s.label && <span className="font-normal text-n600"> · {s.label}</span>}
+                          </a>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+                <p className="text-[15px] leading-relaxed text-n600">
+                  Guides open in Google Drive. Editions vary, so check with your module coordinator that
+                  details such as assessment marks are still current.
+                </p>
+              </>
+            )}
+          </section>
 
           <section className="mb-12">
             <SectionHeading>What it costs</SectionHeading>
