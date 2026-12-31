@@ -6,7 +6,7 @@ import { lecturers } from "@/data/lecturers";
 export const metadata: Metadata = {
   title: "Who teaches you",
   description:
-    "Lecturers at the MNU School of Medicine — names, departments, the modules they run and how to reach them.",
+    "Lecturers at the MNU School of Medicine — names, departments and how to reach them.",
 };
 
 export default function LecturersPage() {
@@ -15,7 +15,7 @@ export default function LecturersPage() {
       <Tag tone="med">Faculty</Tag>
       <PageTitle>Who teaches you</PageTitle>
       <Lede>
-        Names, departments and the modules each lecturer runs. Email them — they answer, and asking early is
+        Names, departments and university email addresses. Email them — they answer, and asking early is
         normal.
       </Lede>
 
@@ -25,18 +25,20 @@ export default function LecturersPage() {
             <ImageSlot
               src={l.photo}
               alt={l.name}
-              placeholder={`Photo (public/lecturers/${l.slug}.jpg)`}
+              placeholder="No photo yet"
               rounded="circle"
               className="mx-auto mb-4 h-[108px] w-[108px]"
               sizes="108px"
             />
             <div className="text-[17px] font-bold text-n900">{l.name}</div>
-            <div className="mt-0.5 text-sm text-n600">{l.title}</div>
-            <div className="mt-3">
-              <Tag tone="outline">{l.department}</Tag>
-            </div>
-            <div className="mt-3 text-[13px] text-n700">Teaches {l.teaches}</div>
-            <a href={`mailto:${l.email}`} className="mt-3 inline-block text-[13px] font-semibold">
+            {l.title && <div className="mt-0.5 text-sm text-n600">{l.title}</div>}
+            {l.department && (
+              <div className="mt-3">
+                <Tag tone="outline">{l.department}</Tag>
+              </div>
+            )}
+            {l.teaches && <div className="mt-3 text-[13px] text-n700">Teaches {l.teaches}</div>}
+            <a href={`mailto:${l.email}`} className="mt-3 inline-block text-[13px] font-semibold break-all">
               {l.email}
             </a>
           </div>
