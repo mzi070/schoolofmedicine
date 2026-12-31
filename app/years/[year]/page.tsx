@@ -84,7 +84,7 @@ export default async function YearPage({ params }: Params) {
                       <div className="mt-1 text-[15px] font-bold text-n900">
                         {guide ? (
                           // The ::after layer makes the whole card clickable.
-                          <a href={guide.href} target="_blank" rel="noopener noreferrer" className="after:absolute after:inset-0">
+                          <a href={guide.href} target="_blank" rel="noopener noreferrer" className="text-n900 after:absolute after:inset-0 hover:text-med">
                             {m.name}
                           </a>
                         ) : (
