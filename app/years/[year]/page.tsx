@@ -65,7 +65,7 @@ export default async function YearPage({ params }: Params) {
 
           <p className="mb-6 max-w-[38em] text-[15px] leading-relaxed text-n600">
             {hasGuides
-              ? "Select a module to open its study guide in Google Drive. Editions vary, so check with your module coordinator that details such as assessment marks are still current."
+              ? "Select a module title to open its study guide in Google Drive. Editions vary, so check with your module coordinator that details such as assessment marks are still current."
               : `No study guides for Year ${n} yet.`}
           </p>
 
@@ -76,15 +76,11 @@ export default async function YearPage({ params }: Params) {
                 {g.items.map((m) => {
                   const [guide, ...extras] = studyGuidesForModule(m.code);
                   return (
-                    <div
-                      key={m.code}
-                      className={`relative rounded-xl bg-surface p-4 ${guide ? "transition-colors hover:bg-med-200" : ""}`}
-                    >
+                    <div key={m.code} className="rounded-xl bg-surface p-4">
                       <div className="text-xs font-bold tracking-[0.04em] text-med-700">{m.code}</div>
                       <div className="mt-1 text-[15px] font-bold text-n900">
                         {guide ? (
-                          // The ::after layer makes the whole card clickable.
-                          <a href={guide.href} target="_blank" rel="noopener noreferrer" className="text-n900 after:absolute after:inset-0 hover:text-med">
+                          <a href={guide.href} target="_blank" rel="noopener noreferrer" className="text-n900 hover:text-med">
                             {m.name}
                           </a>
                         ) : (
@@ -98,7 +94,7 @@ export default async function YearPage({ params }: Params) {
                           href={e.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="relative z-10 mt-2 block text-[13px]"
+                          className="mt-2 block text-[13px]"
                         >
                           {e.label}
                         </a>
