@@ -9,8 +9,8 @@ const quickLinks = [
 ];
 
 const social = [
-  { href: "https://www.facebook.com/MaldivesNationalUniversity/", label: "Facebook" },
-  { href: "https://www.instagram.com/maldivesnationaluniversity/", label: "Instagram" },
+  { href: "https://www.facebook.com/MNUschoolofmedicine/", label: "Facebook" },
+  { href: "https://www.instagram.com/schoolofmedicine.mv/", label: "Instagram" },
   { href: "https://twitter.com/MNUedu", label: "X" },
 ];
 
