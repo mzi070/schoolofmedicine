@@ -9,6 +9,10 @@ export type Step = {
   screenshot: string;
   /** Path under /public. Without it a placeholder shows. */
   image?: string;
+  /** Pixel size of the image, if it differs from 1456 × 836. */
+  imageSize?: [number, number];
+  /** Shown in place of a screenshot. */
+  illustration?: React.ReactNode;
 };
 
 export default function PortalSteps({
@@ -32,13 +36,15 @@ export default function PortalSteps({
           <div>
             <h2 className="mt-1.5 mb-3 font-heading text-[21px] sm:text-[25px] text-n900">{s.title}</h2>
             <p className="mb-4 text-[16px] leading-relaxed text-n700">{s.body}</p>
-            {s.image ? (
+            {s.illustration ? (
+              s.illustration
+            ) : s.image ? (
               <a href={s.image} target="_blank" rel="noopener" title="Open full size">
                 <Image
                   src={s.image}
                   alt={`Screenshot: ${s.screenshot}`}
-                  width={1456}
-                  height={836}
+                  width={s.imageSize?.[0] ?? 1456}
+                  height={s.imageSize?.[1] ?? 836}
                   sizes="(max-width: 900px) 100vw, 760px"
                   className="h-auto w-full rounded-2xl border border-divider"
                 />

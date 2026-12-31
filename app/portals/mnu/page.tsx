@@ -10,31 +10,58 @@ export const metadata: Metadata = {
     "Six steps from your admission letter to a working MNU student portal account — student ID, first sign in, password, module registration and results.",
 };
 
+/** An invented message for the walkthrough. The label must stay, so nobody takes it for a real one. */
+function ExampleEmail() {
+  return (
+    <figure className="overflow-hidden rounded-2xl border border-divider bg-surface">
+      <figcaption className="bg-brand-200 px-5 py-2 text-xs font-bold uppercase tracking-[0.06em] text-brand-900">
+        Example only — not a real MNU email
+      </figcaption>
+      <div className="border-b border-divider px-5 py-4 text-[14px] leading-relaxed text-n600">
+        <div>From: The Maldives National University (example)</div>
+        <div>To: Jane Student</div>
+        <div className="mt-1 text-[16px] font-bold text-n900">Your student ID</div>
+      </div>
+      <div className="grid gap-3 px-5 py-4 text-[15px] leading-relaxed text-n800">
+        <p>Dear Jane,</p>
+        <p>Welcome to the Doctor of Medicine programme. Your student ID is:</p>
+        <p className="text-[20px] font-bold text-n900">s012345</p>
+        <p>You will use it to sign in to the student portal.</p>
+        <p>The Maldives National University</p>
+      </div>
+    </figure>
+  );
+}
+
 const steps: Step[] = [
   {
     n: 1,
     title: "Find your student ID",
-    body: "[Where the ID appears on your admission letter or registration slip, and the format it takes.]",
-    screenshot: "admission letter / ID",
+    body: "Say you have just been admitted, and an email from MNU arrives with your student ID. Check your inbox and spam folder for it, and keep it somewhere safe.",
+    screenshot: "example email with a student ID",
+    illustration: <ExampleEmail />,
   },
   {
     n: 2,
     title: "Open the portal",
     body: (
       <>
-        The portal lives at{" "}
+        With your ID ready, go to{" "}
         <a href={site.links.studentPortal} target="_blank" rel="noopener">
           selfservice.mnu.edu.mv
         </a>
-        . [Note anything about browsers, or being on or off campus.]
+        . Enter your username in the User Name box and select Next. Type the address yourself rather than
+        following a link in a message you were not expecting.
       </>
     ),
-    screenshot: "portal home",
+    screenshot: "portal sign-in page",
+    image: "/portals/mnu-2.png",
+    imageSize: [1917, 942],
   },
   {
     n: 3,
     title: "First-time sign in",
-    body: "Enter your username (it looks like s012345) and your password, then select Sign In. If you cannot get in, use Forgot Password?",
+    body: "Your username now shows above the password box. Enter your password and select Sign In. If you cannot get in, use Forgot Password?",
     screenshot: "sign-in form",
     image: "/portals/mnu-3.png",
   },
