@@ -49,6 +49,13 @@ export default function LecturersPage() {
                 </a>
               </div>
             )}
+            {l.profileUrl && (
+              <div className="mt-2 text-[13px]">
+                <a href={l.profileUrl} target="_blank" rel="noopener" className="font-semibold text-n900 hover:text-med">
+                  University profile ↗
+                </a>
+              </div>
+            )}
           </div>
         ))}
       </div>

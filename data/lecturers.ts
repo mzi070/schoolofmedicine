@@ -8,14 +8,16 @@ export type Lecturer = {
   title?: string;
   department?: string;
   teaches?: string;
+  /** Their page on mnu.edu.mv, where one exists. */
+  profileUrl?: string;
   /** Path under /public. */
   photo?: string;
 };
 
 export const lecturers: Lecturer[] = [
-  { slug: "sheeza-ali", name: "Dr. Sheeza Ali", title: "Dean, School of Medicine", email: "sheeza.ali@mnu.edu.mv", officePhone: "334 6585", photo: "/lecturers/sheeza-ali.jpg" },
-  { slug: "kannan-subbaram", name: "Dr. Kannan Subbaram", title: "Acting Dean, School of Medicine", department: "Microbiology", email: "kannan.subbaram@mnu.edu.mv", photo: "/lecturers/kannan-subbaram.jpg" },
-  { slug: "aminath-huda", name: "Dr. Aminath Huda", department: "Pathology", email: "aminath.huda@mnu.edu.mv", photo: "/lecturers/aminath-huda.jpg" },
+  { slug: "sheeza-ali", name: "Dr. Sheeza Ali", title: "Dean, School of Medicine", department: "Pre-Clinical Studies and Medical Education", email: "sheeza.ali@mnu.edu.mv", officePhone: "334 6585", photo: "/lecturers/sheeza-ali.jpg", profileUrl: "https://mnu.edu.mv/personnel/dr-sheeza-ali/" },
+  { slug: "kannan-subbaram", name: "Dr. Kannan Subbaram", title: "Assistant Professor · Acting Dean, School of Medicine", department: "Microbiology · Clinical Education", email: "kannan.subbaram@mnu.edu.mv", photo: "/lecturers/kannan-subbaram.jpg", profileUrl: "https://mnu.edu.mv/personnel/dr-kannan-subbaram/" },
+  { slug: "aminath-huda", name: "Dr. Aminath Huda", title: "Senior Lecturer", department: "Pathology", email: "aminath.huda@mnu.edu.mv", photo: "/lecturers/aminath-huda.jpg", profileUrl: "https://mnu.edu.mv/personnel/dr-aminath-huda/" },
   { slug: "deepesh-budhathoki", name: "Dr. Deepesh Budhathoki", department: "Anatomy", email: "deepesh.budhathoki@mnu.edu.mv", photo: "/lecturers/deepesh-budhathoki.jpg" },
   { slug: "mashrurul-haque", name: "Dr. Mashrurul Haque", department: "Anatomy", email: "mashrurul.haque@mnu.edu.mv", photo: "/lecturers/mashrurul-haque.jpg" },
   { slug: "fahad-alam", name: "Dr. Fahad Alam", department: "Pathology", email: "fahad.alam@mnu.edu.mv", photo: "/lecturers/fahad-alam.jpg" },
