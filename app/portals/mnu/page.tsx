@@ -34,26 +34,30 @@ const steps: Step[] = [
   {
     n: 3,
     title: "First-time sign in",
-    body: "[What the default username and password are, and where they were sent to you.]",
-    screenshot: "login form",
+    body: "Enter your username (it looks like s012345) and your password, then select Sign In. If you cannot get in, use Forgot Password?",
+    screenshot: "sign-in form",
+    image: "/portals/mnu-3.png",
   },
   {
     n: 4,
     title: "Set your own password",
-    body: "[Password rules and how often it must be changed. Add the recovery email or phone at the same time.]",
-    screenshot: "change password",
+    body: "Open your profile, choose the Account tab and select Change password. The same page shows your username, System ID and student email address.",
+    screenshot: "account page with the Change password link",
+    image: "/portals/mnu-4.png",
   },
   {
     n: 5,
     title: "Register your modules",
-    body: "[Where module registration sits in the menu, the deadline each semester, and what happens if you miss it.]",
-    screenshot: "module registration",
+    body: "Open Registration in the top menu, search for the current term's classes, add them to My Schedule and select Register. Registration is only open for a set period each term, so do not leave it late.",
+    screenshot: "course registration page",
+    image: "/portals/mnu-5.png",
   },
   {
     n: 6,
     title: "Check email and results",
-    body: "[How the student email links to the portal, and where results and fee statements appear.]",
-    screenshot: "dashboard",
+    body: "Open Grades in the top menu and pick the period and sequence to see your credits, GPA and final grades. Your student email address is your username followed by @student.mnu.edu.mv.",
+    screenshot: "grade report, with grades blanked",
+    image: "/portals/mnu-6.png",
   },
 ];
 
@@ -70,8 +74,8 @@ export default function MnuPortalPage() {
         Logging in to the MNU student portal
       </h1>
       <p className="mb-12 text-[17px] leading-relaxed text-n700">
-        Six steps from your admission letter to a working account. Screenshots are placeholders — drop the real
-        ones into <code className="rounded bg-surface px-1.5 py-0.5 text-[15px]">public/portals/</code>.
+        Six steps from your admission letter to a working account. The screenshots use a sample student;
+        select one to see it full size.
       </p>
 
       <PortalSteps steps={steps} tone="brand" slug="mnu" />

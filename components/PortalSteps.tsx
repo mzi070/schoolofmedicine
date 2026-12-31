@@ -1,3 +1,4 @@
+import Image from "next/image";
 import ImageSlot from "@/components/ImageSlot";
 import { SectionHeading } from "@/components/ui";
 
@@ -6,6 +7,8 @@ export type Step = {
   title: string;
   body: React.ReactNode;
   screenshot: string;
+  /** Path under /public. Without it a placeholder shows. */
+  image?: string;
 };
 
 export default function PortalSteps({
@@ -29,12 +32,25 @@ export default function PortalSteps({
           <div>
             <h2 className="mt-1.5 mb-3 font-heading text-[21px] sm:text-[25px] text-n900">{s.title}</h2>
             <p className="mb-4 text-[16px] leading-relaxed text-n700">{s.body}</p>
-            <ImageSlot
-              alt={s.title}
-              placeholder={`Screenshot — ${s.screenshot} (public/portals/${slug}-${s.n}.png)`}
-              className="aspect-video w-full"
-              sizes="(max-width: 900px) 100vw, 760px"
-            />
+            {s.image ? (
+              <a href={s.image} target="_blank" rel="noopener" title="Open full size">
+                <Image
+                  src={s.image}
+                  alt={`Screenshot: ${s.screenshot}`}
+                  width={1456}
+                  height={836}
+                  sizes="(max-width: 900px) 100vw, 760px"
+                  className="h-auto w-full rounded-2xl border border-divider"
+                />
+              </a>
+            ) : (
+              <ImageSlot
+                alt={s.title}
+                placeholder={`Screenshot — ${s.screenshot} (public/portals/${slug}-${s.n}.png)`}
+                className="aspect-video w-full"
+                sizes="(max-width: 900px) 100vw, 760px"
+              />
+            )}
           </div>
         </div>
       ))}
