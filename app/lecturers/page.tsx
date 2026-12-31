@@ -41,6 +41,14 @@ export default function LecturersPage() {
             <a href={`mailto:${l.email}`} className="mt-3 inline-block text-[13px] font-semibold break-all text-n900 hover:text-med">
               {l.email}
             </a>
+            {l.officePhone && (
+              <div className="mt-1 text-[13px] text-n700">
+                Office:{" "}
+                <a href={`tel:+960${l.officePhone.replace(/\s/g, "")}`} className="font-semibold text-n900 hover:text-med">
+                  {l.officePhone}
+                </a>
+              </div>
+            )}
           </div>
         ))}
       </div>

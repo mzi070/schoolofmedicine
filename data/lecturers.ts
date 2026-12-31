@@ -2,6 +2,8 @@ export type Lecturer = {
   slug: string;
   name: string;
   email: string;
+  /** Office landline only, never a personal number. */
+  officePhone?: string;
   /** School-wide role, such as Dean. */
   title?: string;
   department?: string;
@@ -11,7 +13,7 @@ export type Lecturer = {
 };
 
 export const lecturers: Lecturer[] = [
-  { slug: "sheeza-ali", name: "Dr. Sheeza Ali", title: "Dean, School of Medicine", email: "sheeza.ali@mnu.edu.mv", photo: "/lecturers/sheeza-ali.jpg" },
+  { slug: "sheeza-ali", name: "Dr. Sheeza Ali", title: "Dean, School of Medicine", email: "sheeza.ali@mnu.edu.mv", officePhone: "334 6585", photo: "/lecturers/sheeza-ali.jpg" },
   { slug: "kannan-subbaram", name: "Dr. Kannan Subbaram", title: "Acting Dean, School of Medicine", department: "Microbiology", email: "kannan.subbaram@mnu.edu.mv", photo: "/lecturers/kannan-subbaram.jpg" },
   { slug: "aminath-huda", name: "Dr. Aminath Huda", department: "Pathology", email: "aminath.huda@mnu.edu.mv", photo: "/lecturers/aminath-huda.jpg" },
   { slug: "deepesh-budhathoki", name: "Dr. Deepesh Budhathoki", department: "Anatomy", email: "deepesh.budhathoki@mnu.edu.mv" },
