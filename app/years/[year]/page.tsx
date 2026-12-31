@@ -123,8 +123,8 @@ export default async function YearPage({ params }: Params) {
               rows={meta.costRows.map((r) => [r.item, r.amount])}
             />
             <p className="mt-4 text-[15px] leading-relaxed text-n600">
-              Local student fees. Covered by the Free First Degree Scheme — international fees are twice the
-              stated amount.
+              Local student fees. Covered by the Free First Degree Scheme — international students on a student visa pay
+              five times the stated amount. Work permit and dependent visa holders pay the local fee.
             </p>
           </section>
 
