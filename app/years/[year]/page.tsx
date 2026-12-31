@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { DataTable, GlanceList, Lede, SectionHeading, Tag } from "@/components/ui";
 import { moduleGroupsForYear } from "@/data/modules";
-import { studyGuideGroupsForYear } from "@/data/studyGuides";
+import { studyGuidesForModule } from "@/data/studyGuides";
 import { yearMeta, years } from "@/data/years";
 
 export function generateStaticParams() {
@@ -29,7 +29,7 @@ export default async function YearPage({ params }: Params) {
   if (!meta) notFound();
 
   const groups = moduleGroupsForYear(n);
-  const guideGroups = studyGuideGroupsForYear(n);
+  const hasGuides = groups.some((g) => g.items.some((m) => studyGuidesForModule(m.code).length > 0));
 
   return (
     <main className="mx-auto max-w-[1120px] px-6 py-12">
@@ -63,58 +63,52 @@ export default async function YearPage({ params }: Params) {
           <h2 className="mt-3 mb-3 font-heading text-[clamp(1.6rem,4.2vw,2.125rem)] text-n900">{meta.label}</h2>
           <p className="mb-12 max-w-[38em] text-[16px] leading-relaxed text-n700 sm:text-[17px]">{meta.blurb}</p>
 
+          <p className="mb-6 max-w-[38em] text-[15px] leading-relaxed text-n600">
+            {hasGuides
+              ? "Select a module to open its study guide in Google Drive. Editions vary, so check with your module coordinator that details such as assessment marks are still current."
+              : `No study guides for Year ${n} yet.`}
+          </p>
+
           {groups.map((g) => (
             <section key={g.title} className="mb-8">
               <SectionHeading>{g.title}</SectionHeading>
               <div className="grid grid-cols-1 gap-3 min-[520px]:grid-cols-2">
-                {g.items.map((m) => (
-                  <div key={m.code} className="rounded-xl bg-surface p-4">
-                    <div className="text-xs font-bold tracking-[0.04em] text-med-700">{m.code}</div>
-                    <div className="mt-1 text-[15px] font-bold text-n900">{m.name}</div>
-                    <div className="mt-1 text-[13px] text-n600">{m.cp} credit points</div>
-                  </div>
-                ))}
+                {g.items.map((m) => {
+                  const [guide, ...extras] = studyGuidesForModule(m.code);
+                  return (
+                    <div
+                      key={m.code}
+                      className={`relative rounded-xl bg-surface p-4 ${guide ? "transition-colors hover:bg-med-200" : ""}`}
+                    >
+                      <div className="text-xs font-bold tracking-[0.04em] text-med-700">{m.code}</div>
+                      <div className="mt-1 text-[15px] font-bold text-n900">
+                        {guide ? (
+                          // The ::after layer makes the whole card clickable.
+                          <a href={guide.href} target="_blank" rel="noopener noreferrer" className="after:absolute after:inset-0">
+                            {m.name}
+                          </a>
+                        ) : (
+                          m.name
+                        )}
+                      </div>
+                      <div className="mt-1 text-[13px] text-n600">{m.cp} credit points</div>
+                      {extras.map((e) => (
+                        <a
+                          key={e.driveId}
+                          href={e.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="relative z-10 mt-2 block text-[13px]"
+                        >
+                          {e.label}
+                        </a>
+                      ))}
+                    </div>
+                  );
+                })}
               </div>
             </section>
           ))}
-
-          <section className="mb-12">
-            <SectionHeading>Study guides</SectionHeading>
-            {guideGroups.length === 0 ? (
-              <p className="text-[15px] leading-relaxed text-n600">No study guides for Year {n} yet.</p>
-            ) : (
-              <>
-                {guideGroups.map((g) => (
-                  <div key={g.title} className="mb-5">
-                    {guideGroups.length > 1 && (
-                      <h4 className="mb-1 text-xs font-bold uppercase tracking-[0.06em] text-n600">
-                        {g.title.replace(" modules", "")}
-                      </h4>
-                    )}
-                    <ul>
-                      {g.items.map((s) => (
-                        <li key={s.driveId} className="border-b border-divider">
-                          <a
-                            href={s.href}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="block py-3 text-[15px] font-bold"
-                          >
-                            {s.name}
-                            {s.label && <span className="font-normal text-n600"> · {s.label}</span>}
-                          </a>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
-                ))}
-                <p className="text-[15px] leading-relaxed text-n600">
-                  Guides open in Google Drive. Editions vary, so check with your module coordinator that
-                  details such as assessment marks are still current.
-                </p>
-              </>
-            )}
-          </section>
 
           <section className="mb-12">
             <SectionHeading>What it costs</SectionHeading>

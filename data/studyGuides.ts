@@ -1,5 +1,3 @@
-import { modulesForYear } from "./modules";
-
 export type StudyGuide = {
   /** Module code from data/modules.ts. */
   code: string;
@@ -51,15 +49,9 @@ export const studyGuides: StudyGuide[] = [
   { code: "FFFF3816", driveId: "1bOz50LSCt2I2VHDc7szjsUjheUqtO8L4", label: "Interprofessional learning" },
 ];
 
-/** A year's guides in module order, grouped under the same headings as the modules. */
-export function studyGuideGroupsForYear(year: number) {
-  const groups: { title: string; items: (StudyGuide & { name: string; href: string })[] }[] = [];
-  for (const m of modulesForYear(year)) {
-    for (const g of studyGuides.filter((s) => s.code === m.code)) {
-      let group = groups.find((x) => x.title === m.group);
-      if (!group) groups.push((group = { title: m.group, items: [] }));
-      group.items.push({ ...g, name: m.name, href: `https://drive.google.com/file/d/${g.driveId}/view` });
-    }
-  }
-  return groups;
+/** A module's documents, the main study guide first. */
+export function studyGuidesForModule(code: string) {
+  return studyGuides
+    .filter((s) => s.code === code)
+    .map((s) => ({ ...s, href: `https://drive.google.com/file/d/${s.driveId}/view` }));
 }
