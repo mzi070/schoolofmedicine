@@ -18,7 +18,7 @@ export const lecturers: Lecturer[] = [
   { slug: "aminath-huda", name: "Dr. Aminath Huda", department: "Pathology", email: "aminath.huda@mnu.edu.mv", photo: "/lecturers/aminath-huda.jpg" },
   { slug: "deepesh-budhathoki", name: "Dr. Deepesh Budhathoki", department: "Anatomy", email: "deepesh.budhathoki@mnu.edu.mv", photo: "/lecturers/deepesh-budhathoki.jpg" },
   { slug: "mashrurul-haque", name: "Dr. Mashrurul Haque", department: "Anatomy", email: "mashrurul.haque@mnu.edu.mv", photo: "/lecturers/mashrurul-haque.jpg" },
-  { slug: "fahad-alam", name: "Dr. Fahad Alam", department: "Pathology", email: "fahad.alam@mnu.edu.mv" },
+  { slug: "fahad-alam", name: "Dr. Fahad Alam", department: "Pathology", email: "fahad.alam@mnu.edu.mv", photo: "/lecturers/fahad-alam.jpg" },
   { slug: "shaistha-zubair", name: "Dr. Shaistha Zubair", department: "Public Health", email: "shaistha.zubair@mnu.edu.mv", photo: "/lecturers/shaistha-zubair.jpg" },
   { slug: "abdul-malik", name: "Dr. Abdul Malik", department: "Public Health", email: "abdul.malik@mnu.edu.mv", photo: "/lecturers/abdul-malik.jpg" },
   { slug: "parwez-ahmad", name: "Dr. Parwez Ahmad", department: "Pharmacology", email: "parwez.ahmad@mnu.edu.mv", photo: "/lecturers/parwez-ahmad.jpg" },
